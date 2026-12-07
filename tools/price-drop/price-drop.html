@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Web Graphs — website price drop ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ?f=portrait (1080×1350) | square (1080×1080) | story (1080×1920) */
+:root { --navy:#001523; --red:#ff4545; --red2:#e93636; --red3:#c92a2a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Google Sans', system-ui, sans-serif; overflow:hidden; background:var(--red); }
+.page { position:relative; overflow:hidden; background:var(--red); color:#fff; }
+.abs { position:absolute; }
+.anton { font-family:'Anton', 'Google Sans', sans-serif; font-weight:400; letter-spacing:.005em; text-transform:uppercase; }
+
+/* print-style halftone in the corners + film grain on top: the "Photoshop" finish */
+.halftone { position:absolute; opacity:.75; background-image:radial-gradient(circle, var(--red3) 34%, transparent 36%); background-size:22px 22px; }
+.grain { position:absolute; inset:0; background:url(grain.png); mix-blend-mode:overlay; opacity:.32; pointer-events:none; z-index:50; }
+.ghost { color:var(--red2); line-height:.8; white-space:nowrap; }
+
+/* tape label */
+.tape { background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 18px 30px rgba(0,0,0,.28);
+  clip-path:polygon(0 8%,3% 0,6% 9%,9% 1%,12% 6%,88% 4%,91% 0,94% 8%,97% 2%,100% 9%,99% 92%,96% 100%,93% 93%,90% 99%,87% 94%,13% 96%,10% 100%,7% 92%,4% 99%,1% 93%); }
+
+/* prices */
+.was { color:#fff; opacity:.92; }
+.now { color:#fff; line-height:.86; }
+.strike { position:absolute; overflow:visible; }
+
+/* starburst */
+.burst { display:grid; place-items:center; filter:drop-shadow(0 18px 22px rgba(0,0,0,.3)); }
+.burst svg { position:absolute; inset:0; width:100%; height:100%; }
+.burst div { position:relative; text-align:center; color:#fff; line-height:1; }
+
+/* devices */
+.laptop { filter:drop-shadow(0 50px 45px rgba(0,0,0,.38)); transform-origin:50% 60%; }
+.lid { background:#0c0e11; border-radius:26px 26px 6px 6px; padding:2.4% 2.4% 3.2%; position:relative; }
+.lid .cam { position:absolute; top:1%; left:50%; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:#2a2f36; }
+.screen { aspect-ratio:16/10; overflow:hidden; border-radius:4px; background:#fff; }
+.screen img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.deck { height:20px; margin:0 -7%; background:#cfd5da; border-radius:2px 2px 26px 26px; position:relative; border-bottom:7px solid #9aa3ab; }
+.deck i { position:absolute; left:50%; top:0; width:18%; margin-left:-9%; height:8px; background:#aeb6bd; border-radius:0 0 10px 10px; }
+.phone { background:#0c0e11; border-radius:52px; padding:11px; filter:drop-shadow(0 40px 36px rgba(0,0,0,.42)); }
+.phone .scr { border-radius:42px; overflow:hidden; height:100%; position:relative; background:#fff; }
+.phone .scr img { width:100%; display:block; }
+.phone .isl { position:absolute; top:12px; left:50%; width:34%; height:26px; margin-left:-17%; background:#0c0e11; border-radius:20px; }
+
+/* torn paper footer */
+.paper { filter:drop-shadow(0 -14px 22px rgba(0,0,0,.22)); }
+.paper > svg { position:absolute; left:0; top:0; width:100%; height:100%; }
+.tick { width:30px; height:30px; border-radius:50%; background:#fff; display:grid; place-items:center; flex:none; }
+.tick svg { width:18px; height:18px; }
+</style></head>
+<body>
+<div class="page" id="page"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const F = q.get('f') || 'portrait';
+const A = '../../assets/';
+const WA = (col) => `<svg viewBox="0 0 24 24" fill="${col}"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>`;
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#ff4545" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+// tiny seeded random so the torn edge and burst look hand-made but render the same every time
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const torn = (w, h, depth) => { let d = `M0 ${depth}`; for (let x = 0; x <= w; x += 14 + rnd() * 18) d += ` L${x.toFixed(0)} ${(depth * (0.15 + rnd() * 0.85)).toFixed(1)}`; return d + ` L${w} ${depth} L${w} ${h} L0 ${h} Z`; };
+const burstPath = (n, r1, r2) => { let d = ''; for (let i = 0; i < n * 2; i++) { const a = (Math.PI * i) / n, r = i % 2 ? r2 : r1; d += (i ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(2) + ' ' + (50 + r * Math.sin(a)).toFixed(2); } return d + 'Z'; };
+
+const L = {
+  portrait: { W: 1080, H: 1350,
+    ghost: [-40, 330, 520, -7], halftone: [[-160, -160, 460, 380], [700, 860, 520, 420]],
+    logo: [64, 58, 56], site: [64, 74],
+    tape: [56, 168, 600, 108, 76, -5], sub: [70, 300, 34],
+    was: [70, 368, 104], now: [52, 488, 290, -4], nowLabel: [70, 452],
+    burst: [770, 330, 250, 12], ticks: [70, 820, 23],
+    laptop: [480, 600, 580, -14], phone: [400, 712, 196, 7],
+    paper: [1150, 200, 52] },
+  square: { W: 1080, H: 1080,
+    ghost: [-40, 250, 420, -7], halftone: [[-120, -120, 460, 360], [720, 640, 460, 360]],
+    logo: [60, 52, 50], site: [60, 66],
+    tape: [52, 140, 520, 94, 66, -5], sub: [64, 252, 29],
+    was: [64, 306, 86], now: [48, 404, 236, -4], nowLabel: [64, 374],
+    burst: [810, 118, 205, 12], ticks: [64, 690, 21],
+    laptop: [520, 420, 500, -14], phone: [440, 520, 168, 7],
+    paper: [900, 180, 46] },
+  story: { W: 1080, H: 1920,
+    ghost: [-60, 560, 640, -7], halftone: [[-120, -120, 560, 480], [680, 1380, 560, 480]],
+    logo: [64, 150, 60], site: [64, 168],
+    tape: [56, 300, 660, 122, 86, -5], sub: [72, 450, 38],
+    was: [72, 530, 120], now: [52, 670, 330, -4], nowLabel: [72, 630],
+    burst: [760, 470, 270, 12], ticks: [72, 1050, 25],
+    laptop: [380, 1120, 660, -12], phone: [240, 1210, 220, 7],
+    paper: [1580, 340, 56, 190] },
+}[F];
+
+const page = document.getElementById('page');
+page.style.width = L.W + 'px'; page.style.height = L.H + 'px';
+document.body.style.width = L.W + 'px'; document.body.style.height = L.H + 'px';
+
+const [tx, ty, tw, th, tfs, trot] = L.tape;
+const [nx, ny, nfs, nrot] = L.now;
+const [wx, wy, wfs] = L.was;
+const [bx, by, bs, brot] = L.burst;
+const [lx, ly, lw, lrot] = L.laptop;
+const [px, py, pw, prot] = L.phone;
+const [paperY, paperH, numFs, paperC] = L.paper;
+// navy 3D extrusion under the new price, then one soft shadow
+const extrude = Array.from({ length: 16 }, (_, i) => `${(i + 1) * 0.6}px ${(i + 1)}px 0 #001523`).join(',') + ', 10px 34px 34px rgba(0,0,0,.35)';
+
+page.innerHTML = `
+  ${L.halftone.map(([x, y, w, h]) => `<div class="halftone" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;-webkit-mask-image:radial-gradient(closest-side, #000 20%, transparent 100%);mask-image:radial-gradient(closest-side, #000 20%, transparent 100%)"></div>`).join('')}
+  <div class="abs anton ghost" style="left:${L.ghost[0]}px;top:${L.ghost[1]}px;font-size:${L.ghost[2]}px;transform:rotate(${L.ghost[3]}deg)">DROP</div>
+
+  <img class="abs" src="logo-allwhite.svg" style="left:${L.logo[0]}px;top:${L.logo[1]}px;height:${L.logo[2]}px">
+  <div class="abs" style="right:${L.site[0]}px;top:${L.site[1]}px;font-size:22px;font-weight:600">webgraphs.co.za</div>
+
+  <div class="abs laptop" style="left:${lx}px;top:${ly}px;width:${lw}px;transform:perspective(2000px) rotateY(${lrot}deg) rotateX(5deg) rotateZ(2deg)">
+    <div class="lid"><i class="cam"></i><div class="screen"><img src="site-desktop.jpg"></div></div>
+    <div class="deck"><i></i></div>
+  </div>
+  <div class="abs phone" style="left:${px}px;top:${py}px;width:${pw}px;height:${Math.round(pw * 2.05)}px;transform:rotate(${prot}deg)">
+    <div class="scr"><img src="site-mobile.jpg"><i class="isl"></i></div>
+  </div>
+
+  <div class="abs tape" style="left:${tx}px;top:${ty}px;width:${tw}px;height:${th}px;transform:rotate(${trot}deg)"><span class="anton" style="font-size:${tfs}px;letter-spacing:.03em">PRICE DROP!</span></div>
+  <div class="abs" style="left:${L.sub[0]}px;top:${L.sub[1]}px;font-size:${L.sub[2]}px;font-weight:700;letter-spacing:-.01em">Starter websites are now cheaper</div>
+
+  <div class="abs" style="left:${wx}px;top:${wy}px;display:flex;align-items:center;gap:18px">
+    <span style="font-size:${Math.round(wfs * 0.3)}px;font-weight:700;letter-spacing:.08em">WAS</span>
+    <span style="position:relative;display:inline-block"><span class="anton was" style="font-size:${wfs}px;line-height:1">R3,500</span>
+      <svg class="strike" viewBox="0 0 300 100" preserveAspectRatio="none" style="left:-5%;top:0;width:110%;height:100%"><path d="M4 72 C 90 52, 190 46, 296 30" stroke="#001523" stroke-width="9" fill="none" stroke-linecap="round"/></svg>
+    </span>
+  </div>
+
+  <div class="abs" style="left:${nx}px;top:${ny}px;transform:rotate(${nrot}deg);transform-origin:0 50%">
+    <div style="display:inline-block;background:#fff;color:var(--red);font-weight:700;font-size:${Math.round(nfs * 0.105)}px;letter-spacing:.06em;padding:.25em .6em;margin-left:14px;box-shadow:0 10px 18px rgba(0,0,0,.2)">NOW ONLY</div>
+    <div class="anton now" style="font-size:${nfs}px;text-shadow:${extrude}">R1,800</div>
+  </div>
+
+  <div class="abs burst" style="left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px;transform:rotate(${brot}deg)">
+    <svg viewBox="0 0 100 100"><path d="${burstPath(18, 50, 41)}" fill="#001523"/><path d="${burstPath(18, 45, 37)}" fill="none" stroke="#fff" stroke-width=".8" stroke-dasharray="1.6 1.6" opacity=".6"/></svg>
+    <div><div style="font-size:${Math.round(bs * 0.11)}px;font-weight:700;letter-spacing:.1em">SAVE</div><div class="anton" style="font-size:${Math.round(bs * 0.27)}px;margin-top:4px">R1,700</div></div>
+  </div>
+
+  <div class="abs" style="left:${L.ticks[0]}px;top:${L.ticks[1]}px;display:flex;flex-direction:column;gap:12px;font-size:${L.ticks[2]}px;font-weight:600">
+    ${['Mobile-friendly design', 'WhatsApp button', 'Google Maps &amp; hours'].map((t) => `<div style="display:flex;align-items:center;gap:12px"><span class="tick">${TICK}</span>${t}</div>`).join('')}
+  </div>
+
+  <div class="abs paper" style="left:-10px;width:${L.W + 20}px;top:${paperY}px;height:${L.H - paperY + 10}px">
+    <svg viewBox="0 0 ${L.W + 20} ${L.H - paperY + 10}" preserveAspectRatio="none"><path d="${torn(L.W + 20, L.H - paperY + 10, 26)}" fill="#fff"/></svg>
+    <div style="position:absolute;left:${10 + L.logo[0]}px;right:${10 + L.logo[0]}px;top:26px;${paperC ? `height:${paperC}px` : 'bottom:10px'};display:flex;justify-content:space-between;align-items:center;color:var(--navy)">
+      <div>
+        <div style="font-size:${Math.round(numFs * 0.38)}px;color:#55646e;font-weight:500">WhatsApp us to get started</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:6px"><span style="width:${numFs}px;height:${numFs}px;display:block">${WA('#25d366')}</span><b style="font-size:${numFs}px;font-weight:700;letter-spacing:-.02em;line-height:1">078 734 7867</b></div>
+      </div>
+      <div style="text-align:right;font-size:${Math.round(numFs * 0.4)}px;line-height:1.4;color:#55646e"><b style="color:var(--red);font-weight:700">webgraphs.co.za</b><br>9 Jill Street, Langlaagte North</div>
+    </div>
+  </div>
+  <div class="grain"></div>`;
+window.__ready = Promise.all([document.fonts.ready, ...[...document.images].map((im) => im.decode().catch(() => {}))]);
+</script>
+</body></html>

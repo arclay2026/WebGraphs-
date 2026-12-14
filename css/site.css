@@ -2028,7 +2028,8 @@ html.splash-on .site-header .logo { opacity: 0; }
   .wg-nudge[open] { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
   .wg-nudge-media img { height: min(30vh, 66vw); object-fit: cover; object-position: 50% 66%; }
   .wg-nudge-body { padding: 0 8px 10px; }
-  .wg-nudge .wg-x { background: rgba(255, 255, 255, .9); color: #001523; }
+  .wg-nudge .wg-x { top: 22px; right: 22px; width: 34px; height: 34px; background: rgba(0, 21, 35, .5); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .wg-nudge .wg-x:hover { color: #fff; background: rgba(0, 21, 35, .7); }
 }
 
 /* package details dialog: centred card, bottom sheet on phones */

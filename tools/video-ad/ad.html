@@ -266,7 +266,7 @@ tw(logoTop, 'o', C.end - 0.1, 0.3, 1, 0, 'lin');
   const live = mk('pill', `<span style="width:14px;height:14px;border-radius:50%;background:#22c55e"></span>Live`, { left: P(820), top: P(600), background: '#fff', color: '#001523', height: '68px', fontSize: '28px', boxShadow: '0 30px 60px -30px rgba(0,0,0,.7)' });
   pop(live, t + 2.7, 1.1, 0.4);
   // price card replaces the chips once the price is spoken
-  const price = mk('card white', `<div style="padding:26px 34px 30px"><div style="font-size:26px;color:#4d5f6c;font-weight:500">Websites from</div><div class="mono" style="font-size:112px;font-weight:500;letter-spacing:-.05em;line-height:1;color:#ff4545;margin-top:6px">R3,500</div></div>`, { left: P(560), top: P(1300), width: P(440) });
+  const price = mk('card white', `<div style="padding:26px 34px 30px"><div style="font-size:26px;color:#4d5f6c;font-weight:500">Websites from</div><div class="mono" style="font-size:112px;font-weight:500;letter-spacing:-.05em;line-height:1;color:#ff4545;margin-top:6px">R1,800</div></div>`, { left: P(560), top: P(1300), width: P(440) });
   pop(price, t + C.webPrice, .9, 0.5); tw(price, 'r', t + C.webPrice, 1, 6, 0, 'spring', .9);
   exit([c, ...tags, book, toast, phone, live, price], C.design - LEAD); wordsExit(h, C.design - LEAD);
 }

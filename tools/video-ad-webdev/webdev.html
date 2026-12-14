@@ -248,7 +248,7 @@ const layer = (html, w, h) => mk('layer', html, { width: P(w), height: P(h) }, M
       <div style="flex:1;min-width:0"><b style="font-size:38px;font-weight:500;letter-spacing:-.01em">${name}</b><div style="font-size:24px;color:#9fb3c1;margin-top:6px">${sub}</div></div>
       <div style="text-align:right"><div style="font-size:21px;color:#9fb3c1">${from}</div><b class="mono" style="font-size:${hot ? 58 : 42}px;font-weight:500;letter-spacing:-.03em;color:${hot ? '#ff4545' : '#fff'}">${price}</b></div></div>`;
   // row 1 lives inside the morphing panel
-  const r1 = layer(rowHtml('page', 'Landing page', 'One page · WhatsApp · Maps', 'R3,500', 'from', true), 920, 176);
+  const r1 = layer(rowHtml('page', 'Landing page', 'One page · WhatsApp · Maps', 'R1,800', 'from', true), 920, 176);
   fadeIn(r1, t + 0.75, 0.3);
   // rows 2–4 are their own glass cards, each on its word
   const rows = [['biz', 'Business website', 'Up to 5 pages', 'R7,500', 'once-off', C.rowBiz], ['book', 'Online bookings', 'Booking system or blog', 'R14,500', 'once-off', C.rowBook], ['store', 'Online store', 'Card &amp; EFT payments', 'R22,000', 'from', C.rowStore]].map(([ic, n, sub, pr, fr, at], i) => {
@@ -341,7 +341,7 @@ const layer = (html, w, h) => mk('layer', html, { width: P(w), height: P(h) }, M
   tw(logo, 'clip', t + 0.6, 1, [0, 100, 0, 0, 0], [0, 0, 0, 0, 0], 'out'); tw(logo, 's', t + 0.6, 1, 0.92, 1, 'spring', .8);
   const line = mk('', `<div style="font-size:64px;font-weight:500;letter-spacing:-.035em;line-height:1.08">Websites that<br>bring <span class="red">customers.</span></div>`, { left: P(110), top: P(290) }, L);
   rise(line, t + 1.1, 40);
-  const price = mk('', `<div class="row" style="gap:14px;font-size:30px;color:#9fb3c1">${ICON('<path d="M20 6 9 17l-5-5"/>', 30, '#22c55e', 2.6)}Websites from <b class="mono" style="color:#fff;font-weight:600">R3,500</b></div>`, { left: P(110), top: P(470) }, L);
+  const price = mk('', `<div class="row" style="gap:14px;font-size:30px;color:#9fb3c1">${ICON('<path d="M20 6 9 17l-5-5"/>', 30, '#22c55e', 2.6)}Websites from <b class="mono" style="color:#fff;font-weight:600">R1,800</b></div>`, { left: P(110), top: P(470) }, L);
   rise(price, t + 1.35, 30);
   const wa = mk('', `<div class="row" style="height:116px;padding:0 44px 0 34px;gap:20px;border-radius:99px;background:#25d366;color:#04260f;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)">${WA(46, '#04260f')}<span class="mono" style="font-size:48px;font-weight:600">+27 78 734 7867</span></div>`, { left: P(110), top: P(570) }, L);
   pop(wa, t + 1.2, .9, 0.7);

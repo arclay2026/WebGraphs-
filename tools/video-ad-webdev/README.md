@@ -7,4 +7,4 @@ social post → website → package ladder → phone → web-app dashboard → e
 - `webgraphs-webdev-voiceover.txt` — the ElevenLabs script.
 - Render with `../video-ad/render.js` (set `PAGE` to this page's URL).
 
-Prices and features shown come from `pricing.html` (Landing page R3,500, Business website R7,500, Pro website with bookings R14,500, Online store from R22,000; mobile apps "coming soon").
+Prices and features shown come from `pricing.html` (Landing page R1,800, Business website R7,500, Pro website with bookings R14,500, Online store from R22,000; mobile apps "coming soon").

@@ -2009,20 +2009,27 @@ html.splash-on .site-header .logo { opacity: 0; }
 .wg-later:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .wg-pop :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* fingerprint nudge: slides up in the corner */
+/* fingerprint nudge: centred dialog with a photo, stacks on phones */
 .wg-nudge {
-  position: fixed; right: 20px; bottom: 20px; z-index: 90; width: min(330px, calc(100vw - 32px));
-  display: grid; gap: 10px; padding: 18px; border-radius: 20px;
-  opacity: 0; transform: translateY(24px); transition: opacity .3s var(--ease), transform .45s cubic-bezier(.16, 1, .3, 1);
+  width: min(640px, calc(100vw - 32px)); max-height: min(90vh, 560px); margin: auto; padding: 14px;
+  border-radius: 26px; overflow: auto; overscroll-behavior: contain;
 }
-.wg-nudge.is-in { opacity: 1; transform: none; }
-.wg-nudge-top { display: flex; align-items: center; gap: 12px; padding-right: 30px; }
-.wg-nudge-top b { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--ink); }
-.wg-ic { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card); color: var(--accent); }
-.wg-ic svg { width: 21px; height: 21px; }
-.wg-nudge p { font-size: 14px; line-height: 1.5; }
-.wg-nudge-row { display: flex; align-items: center; gap: 12px; padding-top: 2px; }
-@media (max-width: 520px) { .wg-nudge { left: 16px; right: 16px; bottom: 16px; width: auto; } }
+.wg-nudge[open] { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; animation: wg-pop-in .38s cubic-bezier(.16, 1, .3, 1); }
+.wg-nudge::backdrop { background: rgba(0, 21, 35, .55); backdrop-filter: blur(3px); animation: wg-fade .3s ease; }
+.wg-nudge-media img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.wg-nudge-body { display: grid; gap: 12px; padding: 14px 14px 14px 0; }
+.wg-nudge h2 { font-size: clamp(24px, 3vw, 28px); line-height: 1.15; color: var(--ink); padding-right: 30px; }
+.wg-nudge p { font-size: 15px; line-height: 1.5; }
+.wg-nudge-row { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+.wg-nudge .wg-x { z-index: 1; }
+.wg-nudge:focus { outline: none; }
+@media (max-width: 560px) {
+  .wg-nudge { max-height: calc(100dvh - 32px); }
+  .wg-nudge[open] { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+  .wg-nudge-media img { height: min(30vh, 66vw); object-fit: cover; object-position: 50% 66%; }
+  .wg-nudge-body { padding: 0 8px 10px; }
+  .wg-nudge .wg-x { background: rgba(255, 255, 255, .9); color: #001523; }
+}
 
 /* package details dialog: centred card, bottom sheet on phones */
 .wg-modal {
@@ -2283,7 +2290,7 @@ img[src^="assets/"] { -webkit-user-drag: none; -webkit-touch-callout: none; -web
   .wclock { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   .wclock-pill { height: 36px; padding: 0 12px 0 11px; gap: 8px; }
   .wclock-time { font-size: 15.5px; }
-  body:has(.wg-nudge.is-in) .wclock, body.has-tray .wclock { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  body:has(.wg-nudge[open]) .wclock, body.has-tray .wclock { opacity: 0; transform: translateY(12px); pointer-events: none; }
 }
 /* dark theme: navy would vanish on the dark page, so the pill turns white */
 :root[data-wg-theme="dark"] .wclock-pill { background: #fff; color: #001523; border-color: transparent; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .7); }

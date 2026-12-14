@@ -599,38 +599,51 @@
   /* ---------- Popups ----------
      Two quiet, helpful popups, both in the mist grey .wg-pop style:
      • Fingerprint nudge: after someone scrolls past the fingerprint
-       section (home / services), a small card suggests the driver checker.
-       Once per visit.
+       section (home / services), a centred dialog with the Uber & Bolt
+       photo suggests the driver checker. Once per visit.
      • Package details: every pricing card gets a "How it works & details"
        button that opens a dialog with what's included, the steps and an
        Enquire on WhatsApp button. Esc, the ✕, the backdrop or "Back" close it. */
   const CLOSE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   function initFingerprintNudge() {
     const target = document.querySelector('.fp-section, #fingerprint');
-    if (!target || !('IntersectionObserver' in window)) return;
+    if (!target || !('IntersectionObserver' in window) || !window.HTMLDialogElement) return;
     const KEY = 'wg-nudge-fp';
     try { if (sessionStorage.getItem(KEY)) return; } catch (err) { /* storage blocked */ }
-    const card = document.createElement('aside');
-    card.className = 'wg-pop wg-nudge';
-    card.setAttribute('role', 'dialog');
-    card.setAttribute('aria-label', 'Driver checker');
-    card.innerHTML = `
+    const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    const dlg = document.createElement('dialog');
+    dlg.className = 'wg-pop wg-nudge';
+    dlg.setAttribute('aria-labelledby', 'nudge-title');
+    dlg.tabIndex = -1;
+    dlg.innerHTML = `
       <button type="button" class="wg-x" aria-label="Close">${CLOSE_SVG}</button>
-      <div class="wg-nudge-top"><span class="wg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5 11 13.5l4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg></span><b>Coming in for fingerprints?</b></div>
-      <p>Check you’ve got everything in 30 seconds — no wasted trip.</p>
-      <div class="wg-nudge-row"><a class="wg-btn" href="driver-checker.html">Check now</a><button type="button" class="wg-later">Maybe later</button></div>`;
-    const hide = () => { card.classList.remove('is-in'); setTimeout(() => card.remove(), 300); };
-    card.querySelector('.wg-x').addEventListener('click', hide);
-    card.querySelector('.wg-later').addEventListener('click', hide);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && card.isConnected) hide(); });
+      <div class="wg-nudge-media"><picture><source type="image/webp" srcset="assets/photos/fingerprint-uber-bolt-450.webp 450w, assets/photos/fingerprint-uber-bolt-700.webp 700w" sizes="(max-width: 560px) 92vw, 240px"><img src="assets/photos/fingerprint-uber-bolt-450.jpg" srcset="assets/photos/fingerprint-uber-bolt-450.jpg 450w, assets/photos/fingerprint-uber-bolt-700.jpg 700w" sizes="(max-width: 560px) 92vw, 240px" width="700" height="1023" alt="A finger on a glowing fingerprint scanner, with the Uber and Bolt logos" decoding="async"></picture></div>
+      <div class="wg-nudge-body">
+        <span class="wg-k">Uber &amp; Bolt driver-partners</span>
+        <h2 id="nudge-title">Coming in for fingerprints?</h2>
+        <p>Check you’ve got everything in 30 seconds — no wasted trip.</p>
+        <ul class="wg-feats">
+          <li>${TICK}<span>Walk in, no appointment needed</span></li>
+          <li>${TICK}<span>Done while you wait</span></li>
+          <li>${TICK}<span>We guide you through the whole process</span></li>
+        </ul>
+        <div class="wg-nudge-row"><a class="wg-btn wg-btn--lg" href="driver-checker.html">Check now</a><button type="button" class="wg-later">Maybe later</button></div>
+      </div>`;
+    const hide = () => dlg.close();
+    dlg.querySelector('.wg-x').addEventListener('click', hide);
+    dlg.querySelector('.wg-later').addEventListener('click', hide);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) hide(); });
+    dlg.addEventListener('close', () => { document.documentElement.classList.remove('wg-lock'); setTimeout(() => dlg.remove(), 50); });
     let seen = false; let shown = false;
     const show = () => {
       if (shown) return;
-      if (document.documentElement.classList.contains('splash-on')) { setTimeout(show, 400); return; }
+      if (document.documentElement.classList.contains('splash-on') || document.querySelector('dialog[open]')) { setTimeout(show, 400); return; }
       shown = true;
       try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* storage blocked */ }
-      document.body.appendChild(card);
-      requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in')));
+      document.body.appendChild(dlg);
+      document.documentElement.classList.add('wg-lock');
+      dlg.showModal();
+      dlg.focus({ preventScroll: true });
     };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {

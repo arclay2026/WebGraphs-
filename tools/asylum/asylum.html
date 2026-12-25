@@ -11,6 +11,11 @@ body { font-family:'Google Sans', system-ui, sans-serif; overflow:hidden; }
 .abs { position:absolute; }
 .photo { overflow:hidden; }
 .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+/* background: the same photo, enlarged, blurred and tinted navy, so there is no flat colour anywhere */
+.bgph { position:absolute; inset:-80px; }
+.bgph img { width:100%; height:100%; object-fit:cover; display:block; filter:blur(34px) saturate(1.15); }
+.tint { position:absolute; inset:0; background:rgba(0,21,35,.64); }
+.fade { -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 74%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 74%, transparent 100%); }
 .hand { font-family:'Caveat', cursive; }
 
 /* the paper sheet: a real-looking page with a clip, ruled lines and red pen */
@@ -51,11 +56,11 @@ const WA = (col) => `<svg viewBox="0 0 24 24" fill="${col}"><path d="M17.47 14.3
 
 // band: height of the navy top strip; photo: [x, y, w, h, object-position]; sheet: [x, y, scale, rotate]; sticker: [x, y, size, rotate]
 const L = {
-  portrait: { W:1080, H:1350, band:150, logo:[64, 50, 54], side:[1016, 56], photo:[0, 150, 1080, 560, '50% 62%'],
+  portrait: { W:1080, H:1350, band:150, logo:[64, 50, 54], side:[1016, 56], photo:[0, 90, 1080, 700, '50% 60%'],
     sheet:[118, 530, 0.96, -2.5], sticker:[812, 452, 220, 12], contact:[64, 1196], waFs:42, metaFs:21, fineFs:16 },
-  square:   { W:1080, H:1080, band:116, logo:[56, 34, 46], side:[1024, 38], photo:[0, 116, 1080, 440, '50% 64%'],
+  square:   { W:1080, H:1080, band:116, logo:[56, 34, 46], side:[1024, 38], photo:[0, 70, 1080, 560, '50% 62%'],
     sheet:[52, 400, 0.8, -2.5], sticker:[630, 330, 172, 12], contact:[770, 640], col:true, waFs:30, metaFs:19, fineFs:14 },
-  story:    { W:1080, H:1920, band:300, logo:[64, 172, 60], side:[1016, 180], photo:[0, 300, 1080, 760, '50% 60%'],
+  story:    { W:1080, H:1920, band:300, logo:[64, 172, 60], side:[1016, 180], photo:[0, 230, 1080, 900, '50% 58%'],
     sheet:[92, 880, 1.02, -2.5], sticker:[800, 800, 240, 12], contact:[92, 1566], waFs:44, metaFs:22, fineFs:17 },
 }[F];
 
@@ -69,12 +74,14 @@ const CLIP = `<svg class="clip" viewBox="0 0 58 150"><path d="M20 140 V30 a12 12
 
 const FINE = `<div class="fine" style="font-size:${L.fineFs}px;margin-top:10px">Independent assistance service. Not affiliated with the Department of Home Affairs.</div>`;
 const [px, py, pw, ph, pos] = L.photo;
+const BGPOS = '70% 80%';
 const [sx, sy, sc, sr] = L.sheet;
 const [kx, ky, ks, kr] = L.sticker;
 const [cx, cy] = L.contact;
 
 page.innerHTML = `
-  <div class="abs photo" style="left:${px}px;top:${py}px;width:${pw}px;height:${ph}px"><img src="form-hands.jpg" style="object-position:${pos}"></div>
+  <div class="bgph"><img src="form-hands.jpg" style="object-position:${BGPOS}"></div><div class="tint"></div>
+  <div class="abs photo fade" style="left:${px}px;top:${py}px;width:${pw}px;height:${ph}px"><img src="form-hands.jpg" style="object-position:${pos}"></div>
   <img class="abs" src="${A}logo-footer.svg" style="left:${L.logo[0]}px;top:${L.logo[1]}px;height:${L.logo[2]}px">
   ${L.side ? `<div class="abs" style="right:${L.W - L.side[0]}px;top:${L.side[1]}px;text-align:right;font-size:21px;line-height:1.35;color:var(--sub)">Asylum assistance<br><b style="color:#fff;font-weight:600">Johannesburg</b></div>` : ''}
   <div class="stack" style="left:${sx}px;top:${sy}px;transform:rotate(${sr}deg) scale(${sc})"><div class="back"></div><div class="sheet">

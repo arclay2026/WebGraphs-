@@ -15,7 +15,9 @@ body { font-family:'Google Sans', system-ui, sans-serif; overflow:hidden; }
 .bgph { position:absolute; inset:-80px; }
 .bgph img { width:100%; height:100%; object-fit:cover; display:block; filter:blur(34px) saturate(1.15); }
 .tint { position:absolute; inset:0; background:rgba(0,21,35,.64); }
-.fade { -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 74%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 74%, transparent 100%); }
+.fade { -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.06) 4%, rgba(0,0,0,.2) 9%, rgba(0,0,0,.42) 14%, rgba(0,0,0,.66) 19%, rgba(0,0,0,.86) 24%, #000 30%, #000 72%, rgba(0,0,0,.6) 86%, rgba(0,0,0,0) 100%); mask-image:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.06) 4%, rgba(0,0,0,.2) 9%, rgba(0,0,0,.42) 14%, rgba(0,0,0,.66) 19%, rgba(0,0,0,.86) 24%, #000 30%, #000 72%, rgba(0,0,0,.6) 86%, rgba(0,0,0,0) 100%); }
+/* soft navy shade across the top so the photo melts into the logo area */
+.topshade { position:absolute; left:0; right:0; top:0; background:linear-gradient(to bottom, rgba(0,21,35,.7) 0%, rgba(0,21,35,.45) 40%, rgba(0,21,35,.18) 70%, rgba(0,21,35,0) 100%); }
 .hand { font-family:'Caveat', cursive; }
 
 /* the paper sheet: a real-looking page with a clip, ruled lines and red pen */
@@ -82,6 +84,7 @@ const [cx, cy] = L.contact;
 page.innerHTML = `
   <div class="bgph"><img src="form-hands.jpg" style="object-position:${BGPOS}"></div><div class="tint"></div>
   <div class="abs photo fade" style="left:${px}px;top:${py}px;width:${pw}px;height:${ph}px"><img src="form-hands.jpg" style="object-position:${pos}"></div>
+  <div class="topshade" style="height:${py + ph * 0.34}px"></div>
   <img class="abs" src="${A}logo-footer.svg" style="left:${L.logo[0]}px;top:${L.logo[1]}px;height:${L.logo[2]}px">
   ${L.side ? `<div class="abs" style="right:${L.W - L.side[0]}px;top:${L.side[1]}px;text-align:right;font-size:21px;line-height:1.35;color:var(--sub)">Asylum assistance<br><b style="color:#fff;font-weight:600">Johannesburg</b></div>` : ''}
   <div class="stack" style="left:${sx}px;top:${sy}px;transform:rotate(${sr}deg) scale(${sc})"><div class="back"></div><div class="sheet">

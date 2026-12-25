@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Web Graphs — asylum application & renewal ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ?f=portrait (1080×1350) | square (1080×1080) | story (1080×1920) */
+:root { --navy:#001523; --red:#ff4545; --sub:#9fb3c1; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Google Sans', system-ui, sans-serif; overflow:hidden; }
+.page { position:relative; overflow:hidden; background:var(--navy); color:#fff; }
+.abs { position:absolute; }
+.photo { overflow:hidden; }
+.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.hand { font-family:'Caveat', cursive; }
+
+/* the paper sheet: a real-looking page with a clip, ruled lines and red pen */
+.stack { position:absolute; width:820px; transform-origin:top left; }
+.back { position:absolute; inset:0; background:#dfe6ec; border-radius:6px; transform:rotate(4deg) translate(14px, 6px); box-shadow:0 3px 6px rgba(0,10,20,.2), 0 40px 70px -24px rgba(0,8,16,.7); }
+.sheet { position:relative; width:820px; background:#fdfdfb; color:var(--navy); border-radius:6px; padding:86px 54px 46px;
+  box-shadow:0 1px 1px rgba(0,0,0,.08), 0 3px 6px rgba(0,10,20,.18), 0 50px 80px -24px rgba(0,8,16,.75); }
+.sheet::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:repeating-linear-gradient(to bottom, transparent 0 61px, rgba(0,21,35,.05) 61px 62px); background-position:0 22px; }
+.sheet::after { content:''; position:absolute; left:34px; top:0; bottom:0; width:2px; background:rgba(255,69,69,.22); }
+.clip { position:absolute; left:64px; top:-72px; width:58px; height:150px; filter:drop-shadow(0 4px 3px rgba(0,0,0,.3)); }
+.k { font-size:19px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--red); }
+.h1 { font-size:78px; font-weight:600; line-height:.98; letter-spacing:-.035em; margin-top:16px; }
+.note { position:relative; display:inline-block; font-size:52px; font-weight:700; color:var(--red); margin-top:14px; transform:rotate(-2deg); transform-origin:left; }
+.note svg { position:absolute; left:0; right:0; bottom:-10px; width:100%; height:18px; }
+.rows { margin-top:26px; display:grid; gap:14px; border-top:2px dashed rgba(0,21,35,.16); padding-top:26px; }
+.row { display:flex; align-items:center; gap:22px; font-size:31px; font-weight:500; letter-spacing:-.01em; }
+.box { position:relative; flex:none; width:44px; height:44px; border:3px solid var(--navy); border-radius:8px; }
+.box svg { position:absolute; left:2px; top:-16px; width:54px; height:54px; overflow:visible; }
+
+.sticker { position:absolute; border-radius:50%; background:var(--red); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  box-shadow:0 24px 40px -14px rgba(0,8,16,.6); }
+.sticker::before { content:''; position:absolute; inset:9px; border-radius:50%; border:2px dashed rgba(255,255,255,.55); }
+.sticker b { font-size:54px; font-weight:700; letter-spacing:-.03em; line-height:1; }
+.sticker span { font-size:22px; font-weight:500; line-height:1.15; margin-top:6px; }
+.wa { display:flex; align-items:center; gap:16px; font-weight:600; letter-spacing:-.01em; }
+.wa svg { display:block; }
+.meta { color:#d5e0e8; }
+.fine { color:var(--sub); opacity:.85; }
+</style></head>
+<body>
+<div class="page" id="page"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const F = q.get('f') || 'portrait';
+const A = '../../assets/';
+const WA = (col) => `<svg viewBox="0 0 24 24" fill="${col}"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>`;
+
+// band: height of the navy top strip; photo: [x, y, w, h, object-position]; sheet: [x, y, scale, rotate]; sticker: [x, y, size, rotate]
+const L = {
+  portrait: { W:1080, H:1350, band:150, logo:[64, 50, 54], side:[1016, 56], photo:[0, 150, 1080, 560, '50% 62%'],
+    sheet:[118, 530, 0.96, -2.5], sticker:[812, 452, 220, 12], contact:[64, 1196], waFs:42, metaFs:21, fineFs:16 },
+  square:   { W:1080, H:1080, band:116, logo:[56, 34, 46], side:[1024, 38], photo:[0, 116, 1080, 440, '50% 64%'],
+    sheet:[52, 400, 0.8, -2.5], sticker:[630, 330, 172, 12], contact:[770, 640], col:true, waFs:30, metaFs:19, fineFs:14 },
+  story:    { W:1080, H:1920, band:300, logo:[64, 172, 60], side:[1016, 180], photo:[0, 300, 1080, 760, '50% 60%'],
+    sheet:[92, 880, 1.02, -2.5], sticker:[800, 800, 240, 12], contact:[92, 1566], waFs:44, metaFs:22, fineFs:17 },
+}[F];
+
+const page = document.getElementById('page');
+page.style.width = L.W + 'px'; page.style.height = L.H + 'px';
+document.body.style.width = L.W + 'px';
+
+const TICK = `<svg viewBox="0 0 54 54"><path d="M6 30 C11 33 15 38 20 46 C27 30 37 15 50 4" fill="none" stroke="#ff4545" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const SWOOSH = `<svg viewBox="0 0 400 18" preserveAspectRatio="none"><path d="M3 12 C90 4 200 3 397 9" fill="none" stroke="#ff4545" stroke-width="5" stroke-linecap="round"/></svg>`;
+const CLIP = `<svg class="clip" viewBox="0 0 58 150"><path d="M20 140 V30 a12 12 0 0 1 24 0 V118 a19 19 0 0 1 -38 0 V44" fill="none" stroke="#b9c2ca" stroke-width="5" stroke-linecap="round"/><path d="M20 140 V30 a12 12 0 0 1 24 0 V118 a19 19 0 0 1 -38 0 V44" fill="none" stroke="#eef2f5" stroke-width="1.6" stroke-linecap="round" transform="translate(-1 -1)"/></svg>`;
+
+const FINE = `<div class="fine" style="font-size:${L.fineFs}px;margin-top:10px">Independent assistance service. Not affiliated with the Department of Home Affairs.</div>`;
+const [px, py, pw, ph, pos] = L.photo;
+const [sx, sy, sc, sr] = L.sheet;
+const [kx, ky, ks, kr] = L.sticker;
+const [cx, cy] = L.contact;
+
+page.innerHTML = `
+  <div class="abs photo" style="left:${px}px;top:${py}px;width:${pw}px;height:${ph}px"><img src="form-hands.jpg" style="object-position:${pos}"></div>
+  <img class="abs" src="${A}logo-footer.svg" style="left:${L.logo[0]}px;top:${L.logo[1]}px;height:${L.logo[2]}px">
+  ${L.side ? `<div class="abs" style="right:${L.W - L.side[0]}px;top:${L.side[1]}px;text-align:right;font-size:21px;line-height:1.35;color:var(--sub)">Asylum assistance<br><b style="color:#fff;font-weight:600">Johannesburg</b></div>` : ''}
+  <div class="stack" style="left:${sx}px;top:${sy}px;transform:rotate(${sr}deg) scale(${sc})"><div class="back"></div><div class="sheet">
+    ${CLIP}
+    <div class="k">South Africa · Asylum seekers &amp; refugees</div>
+    <div class="h1">Asylum application<br>&amp; renewal.</div>
+    <div class="note hand">We'll help you get it right!${SWOOSH}</div>
+    <div class="rows">
+      <div class="row"><span class="box">${TICK}</span>New asylum applications</div>
+      <div class="row"><span class="box">${TICK}</span>Permit renewals</div>
+      <div class="row"><span class="box">${TICK}</span>Forms, scans &amp; uploads done for you</div>
+    </div>
+  </div></div>
+  <div class="sticker" style="left:${kx}px;top:${ky}px;width:${ks}px;height:${ks}px;transform:rotate(${kr}deg)">
+    <b style="font-size:${ks * 0.25}px">Walk in</b><span style="font-size:${ks * 0.1}px">no appointment<br>needed</span>
+  </div>
+  <div class="abs" style="left:${cx}px;top:${cy}px">
+    <div class="wa" style="font-size:${L.waFs}px">${WA('#25d366').replace('<svg', `<svg width="${L.waFs * 1.1}" height="${L.waFs * 1.1}"`)}078 734 7867</div>
+    <div class="meta" style="font-size:${L.metaFs}px;margin-top:12px;line-height:1.4">${L.col ? 'Open every day<br>8:00–19:00<br><br>9 Jill Street,<br>Langlaagte North<br><br>webgraphs.co.za' : 'Open every day 8:00–19:00 · 9 Jill Street, Langlaagte North · webgraphs.co.za'}</div>
+    ${L.col ? '' : FINE}
+  </div>
+  ${L.col ? `<div class="abs" style="left:56px;bottom:30px">${FINE}</div>` : ''}`;
+</script>
+</body></html>
